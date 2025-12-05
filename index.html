@@ -15,18 +15,37 @@
         }
 
         body { 
+            /* 全局基础字体（用于标题等未特别指定的区域） */
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             margin: 0; padding: 0; color: var(--text-main); line-height: 1.6; overflow-x: hidden;
             background-color: var(--bg-color);
         }
 
+        /* ✅ 修改 1 & 3: 正文字体加大，统一使用 Calibri */
+        .card p, .card li, .about-text {
+            font-family: 'Calibri', 'Candara', 'Segoe UI', 'Optima', Arial, sans-serif;
+            font-size: 1.25em; /* 字号加大 */
+            line-height: 1.6;
+        }
+
+        /* ✅ 修改 2: 链接字体与周围文字保持一致 */
+        .card a {
+            font-family: inherit; /* 继承父元素字体 */
+            font-size: inherit;   /* 继承父元素大小 */
+            color: var(--primary-blue);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--primary-blue);
+            transition: all 0.2s;
+        }
+        .card a:hover { color: var(--accent-cyan); border-bottom-style: solid; }
+
+        /* 标题、顶部区域、标签、按钮保持无衬线字体 */
+        h1, h2, h3, header, .keywords, .tech-item, .button, .nav-link, #chatbot-hint, .chat-header, .typewriter {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
         #canvas-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
             background: linear-gradient(to bottom, #f8fafc, #e2e8f0);
         }
         
@@ -61,7 +80,8 @@
         }
         
         .typewriter {
-            font-family: 'SF Mono', 'Menlo', 'Monaco', 'Courier New', monospace; font-size: 1em; color: #94a3b8; margin-top: 20px; display: inline-block; position: relative; z-index: 1; background: rgba(255,255,255,0.05); padding: 5px 15px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px);
+            font-family: 'SF Mono', 'Menlo', 'Monaco', 'Courier New', monospace; 
+            font-size: 1em; color: #94a3b8; margin-top: 20px; display: inline-block; position: relative; z-index: 1; background: rgba(255,255,255,0.05); padding: 5px 15px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px);
         }
         .cursor { display: inline-block; width: 8px; height: 1em; background-color: var(--accent-cyan); animation: blink 1s infinite; vertical-align: middle;}
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
@@ -71,13 +91,8 @@
         .social-icon:hover { fill: var(--accent-cyan); transform: translateY(-3px) scale(1.1); filter: drop-shadow(0 0 8px var(--accent-cyan)); }
 
         .container { 
-            max-width: 1000px; 
-            margin: -90px auto 60px; 
-            padding: 0 25px; 
-            position: relative; z-index: 20; 
-            display: grid;
-            grid-template-columns: 1fr 1fr; 
-            gap: 25px; 
+            max-width: 1000px; margin: -90px auto 60px; padding: 0 25px; position: relative; z-index: 20; 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 25px; 
         }
         .col-span-2 { grid-column: span 2; }
 
@@ -103,7 +118,7 @@
         .card:hover::before { opacity: 1; }
 
         .card h2 { color: var(--primary-dark); margin-top: 0; font-size: 1.5em; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
-        .card p { color: var(--text-light); font-size: 1em; margin-bottom: 0; text-align: justify; font-weight: 400;}
+        
         .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
         .reveal.active { opacity: 1; transform: translateY(0); }
 
@@ -191,25 +206,13 @@
         
         <div class="card reveal">
             <h2>🚀 About Me</h2>
-            <p style="line-height: 1.9; font-size: 1.05em;">
-                I am a senior at <b>Shanghai Jiao Tong University (SJTU)</b>, majoring in Automation. 
-                Passionate about bridging the gap between perception and action in robotics, I thrive on solving complex problems through code and am eager to contribute to the next generation of intelligent systems.
+            <p>
+                I am a senior at <a href="https://en.sjtu.edu.cn/" target="_blank"><b>Shanghai Jiao Tong University (SJTU)</b></a>, majoring in Automation. 
+                I consider myself a <b>curious explorer</b> to the future. Apart from research, I am a passionate outdoor enthusiast who loves playing tennis, hiking, mountaineering, rock climbing, and traveling.
             </p>
-        </div>
-
-        <div class="card reveal">
-            <h2>🔬 Research Focus</h2>
-            <p>Exploring how algorithms make lives easier. Currently focusing on:</p>
-            <div class="tech-stack">
-                <div class="tech-item">3D Vision LLM</div>
-                <div class="tech-item">Embodied AI</div>
-                <div class="tech-item">Robotics System</div>
-                <div class="tech-item">Problem Solving</div>
-            </div>
-            
-            <div style="margin-top: 25px; border-top: 1px solid #cbd5e1; padding-top: 15px; display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 0.9em; color: #475569;">For more about my academic profile, please visit:</span>
-                <a href="https://elvindu04.github.io/" target="_blank" style="display: inline-block; transition: transform 0.2s;" aria-label="Academic Profile">
+            <div style="margin-top: 25px; border-top: 1px dashed #cbd5e1; padding-top: 15px; display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 0.95em; color: #475569; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 700;">For more about my academic profile, please visit:</span>
+                <a href="https://elvindu04.github.io/" target="_blank" style="display: inline-block; transition: transform 0.2s; border-bottom: none;" aria-label="Academic Profile">
                     <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: var(--primary-blue); cursor: pointer;">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
                     </svg>
@@ -217,44 +220,87 @@
             </div>
         </div>
 
+        <div class="card reveal">
+            <h2>🔬 Research Focus</h2>
+            <p style="margin-bottom: 20px;">
+                Passionate about bridging the gap between perception and action in robotics, I thrive on solving complex problems through code and am eager to contribute to the next generation of intelligent systems. Currently focusing on:
+            </p>
+            <div class="tech-stack">
+                <div class="tech-item">3D Vision LLM</div>
+                <div class="tech-item">Embodied AI</div>
+                <div class="tech-item">Robotics System</div>
+                <div class="tech-item">Vision-Language Models</div>
+            </div>
+        </div>
+
         <div class="card reveal col-span-2" style="border-left: 5px solid var(--accent-cyan);">
             <h2>🧠 Highlights & Achievements</h2>
-            <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
-                <div style="flex: 1; min-width: 280px;">
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                
+                <div style="display: flex; gap: 30px; align-items: flex-start; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 280px;">
+                        <div style="display: flex; align-items: flex-start; gap: 20px;">
+                            <div style="font-size: 3em; line-height: 1; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));">🏆</div>
+                            <div>
+                                <h3 style="margin: 0 0 10px 0; color: var(--primary-dark); font-size: 1.3em;">
+                                    <a href="https://en.wikipedia.org/wiki/The_Brain_(game_show)" target="_blank" style="color: inherit; text-decoration: none; border-bottom: 1px dotted #ccc;">Super Brain Season 12</a>
+                                </h3>
+                                <p style="margin-bottom: 10px; color: var(--text-light);">
+                                    Selected as one of the <b>elite 64 finalists</b> from a nationwide pool of over <b>100,000 applicants</b>. This high-stakes cognitive competition tested memory, logic, and spatial reasoning under extreme pressure.
+                                </p>
+                                <div class="tech-stack" style="margin-top: 10px;">
+                                    <div class="tech-item" style="background: rgba(6, 182, 212, 0.1); color: #0891b2; border: 1px solid rgba(6, 182, 212, 0.3);">Elite Top 64</div>
+                                    <div class="tech-item" style="background: rgba(6, 182, 212, 0.1); color: #0891b2; border: 1px solid rgba(6, 182, 212, 0.3);">National TV Show</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="flex-shrink: 0; position: relative; width: 160px; height: 220px;"> 
+                         <img src="images/superbrain.jpg" alt="Super Brain Moment" 
+                              style="width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); border: 4px solid white; transform: rotate(3deg); transition: transform 0.3s;">
+                    </div>
+                </div>
+
+                <div style="border-top: 1px solid #e2e8f0; padding-top: 25px;">
                     <div style="display: flex; align-items: flex-start; gap: 20px;">
-                        <div style="font-size: 3.5em; line-height: 1; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));">🏆</div>
+                        <div style="font-size: 3em; line-height: 1; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));">💡</div>
                         <div>
-                            <h3 style="margin: 0 0 10px 0; color: var(--primary-dark); font-size: 1.4em;">Super Brain (最强大脑) Season 12</h3>
-                            <p style="margin-bottom: 10px; color: var(--text-light);">Ranked <b>Top 64</b> nationally in this high-stakes cognitive competition. I excelled in memory, logic, and spatial reasoning challenges under extreme time pressure.</p>
-                            <div class="tech-stack" style="margin-top: 15px;">
-                                <div class="tech-item" style="background: rgba(6, 182, 212, 0.1); color: #0891b2; border: 1px solid rgba(6, 182, 212, 0.3);">Top 64 National</div>
-                                <div class="tech-item" style="background: rgba(6, 182, 212, 0.1); color: #0891b2; border: 1px solid rgba(6, 182, 212, 0.3);">Cognitive Competition</div>
+                            <h3 style="margin: 0 0 10px 0; color: var(--primary-dark); font-size: 1.3em;">
+                                <a href="http://www.odysseyofthemind.com/" target="_blank" style="color: inherit; text-decoration: none; border-bottom: 1px dotted #ccc;">Odyssey of the Mind (39th World Finals)</a>
+                            </h3>
+                            <p style="margin-bottom: 10px; color: var(--text-light);">
+                                Awarded the <b>2nd Prize</b> in the China Region finals. Collaborated with a team to solve complex creative problems, emphasizing engineering design and dramatic performance.
+                            </p>
+                            <div class="tech-stack" style="margin-top: 10px;">
+                                <div class="tech-item" style="background: rgba(99, 102, 241, 0.1); color: #4f46e5; border: 1px solid rgba(99, 102, 241, 0.3);">2nd Prize (China)</div>
+                                <div class="tech-item" style="background: rgba(99, 102, 241, 0.1); color: #4f46e5; border: 1px solid rgba(99, 102, 241, 0.3);">Creative Problem Solving</div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div style="flex-shrink: 0; position: relative; width: 160px; height: 220px;"> 
-                     <img src="images/superbrain.jpg" alt="Super Brain Moment" 
-                          style="width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); border: 4px solid white; transform: rotate(3deg); transition: transform 0.3s;">
-                </div>
+
             </div>
         </div>
 
         <div class="card reveal col-span-2">
-            <h2>🏀 Hobbies & The Other Side</h2>
+            <h2>✨ The Other Side</h2>
             <div style="display: flex; gap: 40px; flex-wrap: wrap;">
                 <div style="flex: 1; min-width: 250px; padding-right: 20px; border-right: 1px solid rgba(0,0,0,0.05);">
-                    <h3 style="font-size:1.2em; color:#64748b; margin-top:0;">🏃‍♂️ Sports</h3>
+                    <h3 style="font-size:1.2em; color:#64748b; margin-top:0; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">🏔️ Sports & Art</h3>
                     <p>
-                        <b>Basketball:</b> I am a crazy fan of <b>Los Angeles Lakers</b> 💜💛.<br>
-                        <b>Tennis:</b> I enjoy playing tennis to stay active and sharp 🎾.
+                        <b>Basketball:</b> I'm a crazy fan of <b>Los Angeles Lakers</b> 💜💛.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <b>Photography:</b> I love capturing moments through my lens, freezing time to tell stories without words. Whether it's a cityscape or a mountain view, photography teaches me to see the world differently.
                     </p>
                 </div>
                 <div style="flex: 1; min-width: 250px;">
-                    <h3 style="font-size:1.2em; color:#64748b; margin-top:0;">🎤 Music & Dream</h3>
+                    <h3 style="font-size:1.2em; color:#64748b; margin-top:0; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">🎤 Music & Dream</h3>
                     <p>
-                        <b>Hip-hop:</b> Hip-hop is my fuel.<br>
-                        <b>Secret Dream:</b> Beyond the lab, I secretly dream of forming a <b>Rap Crew</b> with my childhood homies—rhythm helps my coding flow! 🤟
+                        <b>Hip-hop:</b> Hip-hop is my fuel. The rhythm and flow unleash my creativity. I resonate with the storytelling, the raw energy, and the spirit of "keeping it real" embedded in the beats.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <b>Secret Dream:</b> I secretly dream of becoming a <b>Rapstar</b> and forming a crew with my childhood homies! 🤟
                     </p>
                 </div>
             </div>
@@ -270,6 +316,7 @@
                     <img src="images/photo4.jpg" class="scroller-item">
                     <img src="images/photo5.jpg" class="scroller-item">
                     <img src="images/photo6.jpg" class="scroller-item">
+                    <img src="images/photo7.jpg" class="scroller-item">
                     
                     <img src="images/photo1.jpg" class="scroller-item">
                     <img src="images/photo2.jpg" class="scroller-item">
@@ -277,23 +324,24 @@
                     <img src="images/photo4.jpg" class="scroller-item">
                     <img src="images/photo5.jpg" class="scroller-item">
                     <img src="images/photo6.jpg" class="scroller-item">
+                    <img src="images/photo7.jpg" class="scroller-item">
                 </div>
             </div>
         </div>
 
     </div>
 
-    <div id="chatbot-hint">Ask me anything HERE ⬇️</div>
+    <div id="chatbot-hint">I'm Lil Elvin. Ask me anything HERE ⬇️</div>
     
     <div id="chatbot-btn" onclick="toggleChat()">🤖</div>
     
     <div id="chat-window">
         <div class="chat-header">
-            <span style="font-weight: 800;">Ask Elvin (AI)</span>
+            <span style="font-weight: 800;">Ask Lil Elvin</span>
             <span class="close-chat" onclick="toggleChat()">✕</span>
         </div>
         <div id="chat-messages">
-            <div class="message bot-msg">Hello! I am Elvin's digital twin. Ask me anything about my research, Hip-hop dream, or my Super Brain experience! 👇</div>
+            <div class="message bot-msg">Hello! I am Lil Elvin, your digital guide. Ask me anything about my research, Hip-hop dream, or my Super Brain experience! 👇</div>
         </div>
         <div id="chat-options"></div>
     </div>
@@ -421,14 +469,14 @@
         const questionPool = [
             { q: "🏫 What's your major?", a: "I'm a senior at SJTU majoring in Automation." },
             { q: "🔬 Research Focus?", a: "I'm working on 3D Vision Large Language Models (3D-VLLM) and Embodied AI agents." },
-            { q: "🧠 Super Brain Experience?", a: "I was one of the top 64 contestants in Season 12! It was an intense mental ability competition." },
+            { q: "🧠 Super Brain Experience?", a: "I was selected as one of the elite 64 contestants from 100,000+ applicants nationwide!" },
             { q: "🔮 Future Goals?", a: "I hope to become an expert in CS and use my skills to impact the world positively." },
             { q: "🎾 Sports?", a: "Basketball (Lakers fan!) and Tennis. Sports keep me energetic." },
-            { q: "🎮 Free Time?", a: "I enjoy playing video games and taking short trips to see the world's splendid views." },
+            { q: "🎮 Free Time?", a: "I enjoy hiking, rock climbing, and photography." },
             { q: "🧗 My Moto?", a: "I view challenges as necessary iterations towards a better solution." },
             { q: "🌍 Cultural Background?", a: "Growing up in China and engaging with global perspectives has taught me to navigate diverse viewpoints." },
             { q: "🎵 Music Taste?", a: "I'm a huge fan of Hip-hop music! 🎧" },
-            { q: "🎤 Hidden Dream?", a: "Aside from research, I dream of being a Rapstar and forming a crew with my childhood homies! 🤟" },
+            { q: "🎤 Hidden Dream?", a: "I dream of being a Rapstar and forming a crew with my childhood homies! 🤟" },
             { q: "⚖️ Privilege?", a: "I realize my privileges (education, health) are opportunities to support fairness." },
             { q: "📧 Contact Me?", a: "Email: duhanjun2022@gmail.com. I will reply within 24 hours! 🕒" }
         ];
@@ -475,6 +523,3 @@
     </script>
 </body>
 </html>
-
-
-
